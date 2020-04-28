@@ -30,6 +30,7 @@
 * Used [Diego stress tests](https://github.com/cloudfoundry/diego-stress-tests) framework  to push applications.
 Tweaked to push source code apps [stress](https://github.com/cloudfoundry/diego-stress-tests/tree/master/cedar/assets/stress-app) instead of binary.
 * The framework pushes source code based Golang app. 
+* Start Timeout is set to 10 mins
 * Configured each application to generate 1 req/sec and 1 log/sec to simulate real workload scenario.
 * Max in flight --> 10 (Concurrent pushes)
 
@@ -53,6 +54,8 @@ Push_time  |   Start_time  |  Route_avail_time  |  Delete_time
 
 Initial ~500 apps were pushed without any errors from control plane components. Then we slowly started to see 
 `Staging time expired: staging failed`. After lot many staging failures we could reach upto 800 apps. 
+
+* We faced lot of staging timeouts and inconsistent push experience.
 
 The issues which we faced during our tests are reported in relevant component repos..
 
