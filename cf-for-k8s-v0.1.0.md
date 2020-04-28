@@ -2,7 +2,7 @@
 
 ## Infra
  
-### Gardener: 
+### [Gardener](https://gardener.cloud): 
  * GCP
 * Kubernetes Version 1.17
 * Worker Nodes - 30 
@@ -29,14 +29,23 @@
 
 * Used [Diego stress tests](https://github.com/cloudfoundry/diego-stress-tests) framework  to push applications.
 Tweaked to push source code apps [stress](https://github.com/cloudfoundry/diego-stress-tests/tree/master/cedar/assets/stress-app) instead of binary.
-
-* Configured Each application will generate 1 req/sec and 1 log/sec to simulate real workload scenario.
-
+* The framework pushes source code based Golang app. 
+* Configured each application to generate 1 req/sec and 1 log/sec to simulate real workload scenario.
 * Max in flight --> 10 (Concurrent pushes)
 
 ## Route Availability:
 
-To have an eye on push, start and route availability time. We created a script which will push --> a nodejs app with `--no-start` --> start the application --> check for route available --> Delete the application. Time is measured for each operation and using pushgateway pushed to prometheus.
+* To have an eye on push, start and route availability time. We created a script which will push --> a nodejs app with `--no-start` --> start the application --> check for route available --> Delete the application. Time is measured for each operation and using [pushgateway](https://github.com/prometheus/pushgateway) pushed the metrics to prometheus.
+* Handled exceptions for push,start and route failures and made a timeout of 5 mins. 
+
+ **Average Time**
+<pre>
+Push_time  |   Start_time  |  Route_avail_time  |  Delete_time
+   6s      |      100s     |       1s           |      2s
+
+</pre>
+
+[Grafana View](https://github.com/perf-cfk8s/source_images/blob/master/route_availability.png)
 
 ## Results:
 
@@ -47,18 +56,25 @@ Initial ~500 apps were pushed without any errors from control plane components. 
 
 The issues which we faced during our tests are reported in relevant component repos..
 
-Issues Raised:
+## Issues Raised:
 
-* capi-k8s-release
-    * https://github.com/cloudfoundry/capi-k8s-release/issues/39
-    * https://github.com/cloudfoundry/capi-k8s-release/issues/38
-    * https://github.com/cloudfoundry/capi-k8s-release/issues/36
-* kpack-controller
-    * https://github.com/pivotal/kpack/issues/364
-* Eirini
-     * https://github.com/cloudfoundry-incubator/eirini/issues/92
-* cf-k8s-networking
-     * https://github.com/cloudfoundry/cf-k8s-networking/issues/40
+* **capi-k8s-release**
+
+    * The number of DB connections is limited to 500 because of which can't able to scale capi-api-server.[Issue 36](https://github.com/cloudfoundry/capi-k8s-release/issues/36)
+  
+     * Under High loads we could see Droplet Not found 404 Errors from capi. [Issue 38](https://github.com/cloudfoundry/capi-k8s-release/issues/38) 
+     * Frequent restarts of capi-kpack-watcher. Index out of range Error. [Issue 39](https://github.com/cloudfoundry/capi-k8s-release/issues/39)
+
+* **kpack-controller**
+
+    * Operation cannot be fulfilled on builds,images-> Apply your latest changes. [Issue 364](https://github.com/pivotal/kpack/issues/364)
+* **Eirini**
+      
+     *  We make sure that everytime we push apps with unique appname. But getting error app guid already exists on high loads. [Issue 92](https://github.com/cloudfoundry-incubator/eirini/issues/92)
+* **cf-k8s-networking**
+     *    We have seen some cases where route was unavailable. [Issue 40](https://github.com/cloudfoundry/cf-k8s-networking/issues/40)
+
+Grafana Dashboards of all the components are maintained in this [repo](https://github.com/perf-cfk8s/source_images)
 
 
 
