@@ -45,7 +45,7 @@ Push_time  |   Start_time  |  Route_avail_time  |  Delete_time
 
 </pre>
 
-[Grafana View](https://github.com/perf-cfk8s/source_images/blob/master/route_availability.png)
+[Grafana View](https://github.com/perf-cfk8s/docs/blob/master/source_images/route_availability.png)
 
 ## Results:
 
@@ -74,7 +74,7 @@ The issues which we faced during our tests are reported in relevant component re
 * **cf-k8s-networking**
      *    We have seen some cases where route was unavailable. [Issue 40](https://github.com/cloudfoundry/cf-k8s-networking/issues/40)
 
-Grafana Dashboards of all the components are maintained in this [repo](https://github.com/perf-cfk8s/source_images)
+Grafana Dashboards of all the components are maintained in this [repo](https://github.com/perf-cfk8s/docs/tree/master/source_images)
 
 
 
