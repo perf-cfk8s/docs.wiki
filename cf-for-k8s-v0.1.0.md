@@ -46,7 +46,7 @@ Push_time  |   Start_time  |  Route_avail_time  |  Delete_time
 
 </pre>
 
-[Grafana View](https://github.com/perf-cfk8s/docs/blob/master/source_images/route_availability.png)
+[Grafana View](https://github.com/perf-cfk8s/docs/blob/master/source_images/route_availability.png). All minus -1 values in the graph represents failures.
 
 ## Results:
 
