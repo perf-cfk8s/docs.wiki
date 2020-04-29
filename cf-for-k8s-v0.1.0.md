@@ -50,7 +50,7 @@ Push_time  |   Start_time  |  Route_avail_time  |  Delete_time
 
 ## Results:
 
-**We were able to push 800 applications**, after that we faced Internal Server Error `500` from capi. The consumption of memory was around 2.5GB for all the replicas.
+**We were able to push 800 applications**, after that we faced Internal Server Error `500` from capi. The consumption of memory was around 2.5GB for all the capi-apiserver replicas.
 
 Initial ~500 apps were pushed without any errors from control plane components. Then we slowly started to see 
 `Staging time expired: staging failed`. After lot many staging failures we could reach upto 800 apps. 
