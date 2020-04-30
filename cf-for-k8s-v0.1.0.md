@@ -6,7 +6,7 @@
  * GCP
 * Kubernetes Version 1.17
 * Worker Nodes - 30 
-* Machine type - 8cpu_16gb
+* Machine type - 8cpu_30gb
 
 
 ## cf-for-k8s Setup:
