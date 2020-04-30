@@ -17,6 +17,7 @@
 *  log-cache --> 5 replicas
 * All other control planes(eirini,capi-worker,kpack-watcher,cfroutesync) to 2 replicas for HA.
 
+
 ## Monitoring
 
 * Deployed Prometheus and grafana for monitoring.
@@ -40,13 +41,22 @@ Tweaked to push source code apps [stress](https://github.com/cloudfoundry/diego-
 * Handled exceptions for push,start and route failures and made a timeout of 5 mins. 
 
  **Average Time**
-<pre>
-Push_time  |   Start_time  |  Route_avail_time  |  Delete_time
-   6s      |      100s     |       1s           |      2s
 
-</pre>
+
+
+|       Push_time    | Start_time  |Route_avail_time    |  Delete_time |
+|----------------|-------------------------------|------------------| -------------|
+|6s      |      100s     |       1s  |      2s |
+
 
 [Grafana View](https://github.com/perf-cfk8s/docs/blob/master/source_images/route_availability.png). All minus -1 values in the graph represents failures.
+
+## Control Planes Resource Consumption
+
+The following resource usages are taken on replicas at the point when we reached at 800 apps.
+
+<img src="https://github.com/perf-cfk8s/docs/blob/master/source_images/Screen%20Shot%202020-04-30%20at%201.54.48%20PM.png" width="948">
+
 
 ## Results:
 
