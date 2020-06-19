@@ -65,7 +65,7 @@ The following resource usages are taken on replicas at the point when we reached
 Initial ~500 apps were pushed without any errors from control plane components. Then we slowly started to see 
 `Staging time expired: staging failed`. After lot many staging failures we could reach upto 800 apps. 
 
-* Verified K8s control plane failures. If Kube-apiserver is down, as expected, developer can't push new applications but can access cf-apiserver and running workload applications. Can view logs and metrics of the applications.
+* Verified K8s control plane failures. If Kube-apiserver is down, as expected, developer can't push new applications but can access cf-apiserver and running workload applications. Can view logs of the applications.
 
 * We faced lot of staging timeouts and inconsistent push experience.
 
