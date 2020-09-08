@@ -57,6 +57,7 @@ During the entire scale out tests, there was only need for cf-apiserver to scale
 
 We started with one replica of cf-apiserver and started pushing apps. Whenever, apiserver starts throwing 503 response code for the pushes we scaled to plus one replica everytime. Following are the AI's counts at which we increased the cf-apiserver replica.
 
+
  |cf-apiserver Count| AI's count at which we scaled |
  |----|----|
   | 1 | 170 |
@@ -65,24 +66,24 @@ We started with one replica of cf-apiserver and started pushing apps. Whenever, 
   | 4 | 940 | 
   | 5 | 1600 |
 
+**Issue Raised:** capi-k8s-release [#67](https://github.com/cloudfoundry/capi-k8s-release/issues/67)
+
 ### Eirini Events High Memory Consumption:
 
 During the course of the test we could see eirini-events pod was consuming high memory > 10Gi and automatically restart happens and memory reduces. We suspect some memory leak. Raised an issue for the same.
+
+**Issue Raised:** Eirini [#175](https://github.com/cloudfoundry-incubator/eirini-release/issues/175)
 
 <img src="https://github.com/perf-cfk8s/docs/blob/master/v0.6.0/eirini-events.png" width="948">
 
 ### Logging:
 
 Next component under high memory consumption is log cache. It was consuming beyond 15 Gi and we scaled to two replicas. As it drains the complete node memory we scaled to two replicas. As we are not sure whether log-cache is designed for scale up or scale out. 
-Fleuntd went for OOM, then we scaled the limit to 3Gi after which it sustained. 
+Fleuntd went for OOM, then we scaled the limit to 3Gi after which it sustained.
+
+**Issue Raised:** cf-k8s-logging [#36](https://github.com/cloudfoundry/cf-k8s-logging/issues/36)
 
 <img src="https://github.com/perf-cfk8s/docs/blob/master/v0.6.0/log-cache.png" width="948">
-
-## Issues Raised:
-
-- Capi-k8s-release [#67](https://github.com/cloudfoundry/capi-k8s-release/issues/67)
-
-- Eirini [#175](https://github.com/cloudfoundry-incubator/eirini-release/issues/175)
 
 ## Stay Tuned for :
 
