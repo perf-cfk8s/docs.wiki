@@ -85,8 +85,10 @@ Fleuntd went for OOM, then we scaled the limit to 3Gi after which it sustained.
 
 <img src="https://github.com/perf-cfk8s/docs/blob/master/v0.6.0/log-cache.png" width="948">
 
+### Maximum Concurrent Pushes:
+
+**Issues raised:** [#70](https://github.com/cloudfoundry/capi-k8s-release/issues/70)
 ## Stay Tuned for :
 
--  Maximum concurrent pushes possible.
 -  This tests we used in-cluster postgres. Next we will configure external DB.
 -  To stress kpack more, in the next runs we will try to avoid image caching.
