@@ -7,6 +7,8 @@
 ## Outcomes
 We were able to successfully deploy till **1200 applications.** 
 
+<img src="https://github.com/perf-cfk8s/docs/blob/master/0.7.0/cf_stats.png" width="900">
+
 Previous memory leak issue from eirini-events[#175](https://github.com/cloudfoundry-incubator/eirini-release/issues/175#issuecomment-702536163) has been resolved.
 
 **Changes Made from previous test runs** 
@@ -17,7 +19,7 @@ Previous memory leak issue from eirini-events[#175](https://github.com/cloudfoun
 
 ## CAPI Observations
 
-As like in previous scale tests, bottlenecks arrived at capi to reach 1000 apps. After ~500 app pushes we started getting EOF errors for `/v3/process/UUID/stats` because of which most of the pushes failed. 
+As like in previous scale tests, bottlenecks arrived at capi to reach 1000 apps. After ~500 app pushes we started getting EOF errors for `/v3/process/UUID/stats` because of which most of the pushes failed. [Issue Comments](https://github.com/cloudfoundry/capi-k8s-release/issues/67#issuecomment-703397074)
 
 ```
 Waiting for API to complete processing files...
@@ -36,11 +38,14 @@ When we try to do `cf curl /v3/process/UUID/stats` response takes around **18 se
 {"timestamp":"2020-10-02T03:19:16.027511805Z","message":"stats_for_app.error","log_level":"info","source":"cc.diego.instances_reporter","data":{"request_guid":"5b1ea345-eebe-4aca-9c06-a99e7391ccb7::2515f881-0f2a-46df-8dec-388501673725","error":"No running instances"},"thread_id":47248886568360,"fiber_id":70325610875860,"process_id":1,"file":"/workspace/lib/cloud_controller/diego/reporters/instances_stats_reporter.rb","lineno":61,"method":"rescue in stats_for_app"}
 ```
 
+Till 600 applications we were pushing with max_in_flight of 20 and due to this frequent failures we reduced concurrent pushes to 10 so that the rate of failures will be minimum.
+
 In nginx container of cf-apiserver we frequently observer this connection close error and other similar issues which we reported [here](https://github.com/cloudfoundry/capi-k8s-release/issues/created_by/KesavanKing) and [latency issue](https://github.com/cloudfoundry/capi-k8s-release/issues/70).
 
 ```
 epoll_wait() reported that client prematurely closed connection, so upstream connection is closed too while sending request to upstream, client: 127.0.0.1, server: , request: "GET /healthz HTTP/1.1", upstream: "http://unix:/data/cloud_controller_ng/cloud_controller.sock:/healthz", host: "localhost:80"
 ```
+
 ## Resource Consumptions
 
 We started tests with default requests and limits assigned for the containers. We made 5 replicas of cf-api-server and one replica of istio-ingressgateway initially.
@@ -49,6 +54,7 @@ When apps were reaching at 400 , cpu got throttled (2cores)for istio-ingressgate
 
 We observed most memory limit and requests set in PRs' [Eirini #173](https://github.com/cloudfoundry-incubator/eirini-release/pull/173) and [capi #65](https://github.com/cloudfoundry/capi-k8s-release/pull/65) for the control plane components was not sufficient which led to OOMs'. So we scaled the resources accordingly to handle the load. This result gives better insights to define [scaling interfaces](https://docs.google.com/document/d/1VwOdsKXUhC47Xw7Cutj7Fx-NuYTSV-diZB8Qkt61xfw/edit#). Happy to contribute.
 
+<img src="https://github.com/perf-cfk8s/docs/blob/master/0.7.0/replicas.png" width="750">
 
 Following table gives the components resource consumptions at 1000 apps.
 
@@ -84,3 +90,5 @@ Following table gives the components resource consumptions at 1000 apps.
 ## Route Availability:
 
 * To have an eye on push, start and route availability, we created a script which will push --> a nodejs app with `--no-start` --> start the application --> check for route available --> Delete the application. Time is measured for each operation and using [pushgateway](https://github.com/prometheus/pushgateway) we push the metrics to prometheus.
+
+<img src="https://github.com/perf-cfk8s/docs/blob/master/0.7.0/route_availability.png" width="900">
