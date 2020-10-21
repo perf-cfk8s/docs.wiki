@@ -34,9 +34,9 @@
 
 * Used [Diego stress tests](https://github.com/cloudfoundry/diego-stress-tests) framework  to push applications. Setup the diego-stress-tests on a separate virtual machine of 8cpu_30gb. Made the tests to push source [code apps](https://github.com/cloudfoundry/diego-stress-tests/tree/master/cedar/assets/stress-app) instead of binary.
 * Start Timeout is set to 10 mins. This is set to handle application staging failures.
-* Configured each application to generate 10 req/sec and 10 log/sec to simulate real workload scenario.
+* Configured each application to generate **10 req/sec and 10 log/sec** to simulate real workload scenario.
 * It deploys mixed application sizes  and frequent crashing apps in 1:20 ratio.
-* Max in flight --> 20 (Concurrent pushes).
+* Max in flight --> **20** (Concurrent pushes).
 
 
 ## Route Availability:
