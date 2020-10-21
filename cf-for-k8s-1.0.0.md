@@ -80,4 +80,4 @@ We used default configurations provided by default for all the components. Based
 
 ## Next Steps:
 
-* Reachout to respective component teams , (capi,log-cache and routing) to resolve these issues.
+* Reachout to respective component teams (capi,log-cache and routing) to resolve these issues.
