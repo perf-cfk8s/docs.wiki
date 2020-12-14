@@ -14,6 +14,7 @@
 ## Highlights:
 
 * Error rate reduced from capi
+* Consistent 1K application instances.
 
 ## Infra
  
