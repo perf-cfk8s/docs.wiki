@@ -90,3 +90,5 @@ So the scaling of cf-api-server doesn't help as reported in [#67](https://github
 
 
 * Previously we used to get many 500 responses from capi after crossing 500 application Instances. Now in this 1.1.0 release the error rate reduced drastically.
+
+<img src="https://github.com/perf-cfk8s/docs/blob/master/1.1.0/success_rate.png" width="700">
