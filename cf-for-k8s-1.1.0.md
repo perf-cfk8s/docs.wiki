@@ -89,4 +89,4 @@ So the scaling of cf-api-server doesn't help as reported in [#67](https://github
 ## Improvements: 
 
 
-* Previously we used to get many 500 responses from capi after crossing 500 application Instances. Now in this 1.1.0 release the error rate reduced drastically. Out of 1000 pushes ,
+* Previously we used to get many 500 responses from capi after crossing 500 application Instances. Now in this 1.1.0 release the error rate reduced drastically.
